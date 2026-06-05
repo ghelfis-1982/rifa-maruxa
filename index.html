@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa Premiada Casa da Maruxa</title>
+
+  <style>
+    body { margin:0; font-family:Arial,sans-serif; background:#fbf7ef; color:#1f2a22; }
+    .hero {
+      min-height:560px;
+      background:linear-gradient(rgba(18,45,31,.74),rgba(18,45,31,.62)),
+      url("https://i.ibb.co/fzhj4zyB/Whats-App-Image-2026-05-29-at-15-09-40-5.jpg") center/cover no-repeat;
+      color:white; display:flex; align-items:center; justify-content:center; text-align:center; padding:40px 20px;
+    }
+    .hero-content{max-width:900px}
+    .tag{display:inline-block;background:rgba(255,255,255,.18);padding:9px 16px;border-radius:999px;font-weight:bold;margin-bottom:18px}
+    .hero h1{font-size:58px;margin:10px 0;line-height:1}
+    .hero p{font-size:22px;max-width:760px;margin:auto;line-height:1.4}
+    .hero-highlights{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0}
+    .hero-highlights span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);padding:11px 15px;border-radius:14px;font-weight:bold}
+    .hero-button{display:inline-block;background:#c99a3d;color:#18231d;padding:15px 26px;border-radius:999px;font-weight:bold;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+    .container{max-width:1060px;margin:auto;padding:30px 16px}
+    .card{background:white;border-radius:22px;padding:24px;margin-bottom:24px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+    .card h2{margin-top:0;font-size:30px}
+    .prizes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .prize{background:#f7f2e8;padding:22px;border-radius:18px;text-align:center}
+    .prize h2{color:#224b36}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+    .price{background:#f7f2e8;border-radius:16px;padding:20px;border:2px solid transparent}
+    .price.featured{border-color:#c99a3d}
+    .price .label{font-weight:bold;color:#224b36}
+    .price strong{display:block;font-size:32px;color:#224b36;margin-top:6px}
+    .price small{display:block;margin-top:6px;color:#5d665f}
+    .cta-box{background:#224b36;color:white;border-radius:22px;padding:24px;text-align:center;margin-bottom:24px}
+    .cta-box h2{margin:0 0 8px;font-size:32px}
+    .action-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+    .action-buttons a{color:white;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold}
+    .instagram{background:#E1306C}
+    .whatsapp{background:#25D366}
+    .progress-wrap{height:18px;background:#e8dfcf;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+    .progress{height:100%;width:0%;background:linear-gradient(90deg,#224b36,#c99a3d)}
+    .legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;font-size:14px}
+    .legend span{background:#f1eadf;padding:8px 12px;border-radius:20px}
+    .tip{background:#f7f2e8;border-left:5px solid #c99a3d;padding:14px;border-radius:12px;margin:14px 0;font-weight:bold}
+    .numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+    .num{border:none;border-radius:10px;padding:12px 0;font-weight:bold;cursor:pointer;background:#e4f7ec;color:#1f6537}
+    .num.Reservado{background:#fff0bf;color:#8a6500;cursor:not-allowed}
+    .num.Pago{background:#f4caca;color:#8b1e1e;cursor:not-allowed}
+    .num.selected{outline:3px solid #c99a3d}
+    .form{display:none;margin-top:20px;background:#f7f2e8;padding:18px;border-radius:16px}
+    input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+    button.main{width:100%;padding:14px;background:#224b36;color:white;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
+    .message{font-weight:bold;margin-top:12px}
+    .small{color:#5d665f;line-height:1.6}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+    .footer{text-align:center;padding:32px 16px;background:#224b36;color:white;margin-top:30px}
+    .footer a{color:white;text-decoration:none;font-weight:bold}
+    .floating-whatsapp{
+      position:fixed;right:18px;bottom:18px;background:#25D366;color:white;
+      padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:bold;
+      box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:999;
+    }
+    @media(max-width:700px){
+      .hero{min-height:500px}
+      .hero h1{font-size:38px}
+      .hero p{font-size:18px}
+      .prizes,.price-grid,.gallery{grid-template-columns:1fr}
+      .numbers{grid-template-columns:repeat(5,1fr)}
+      .floating-whatsapp{right:12px;bottom:12px;padding:12px 14px;font-size:14px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="floating-whatsapp" href="https://wa.me/5511944722184" target="_blank">💬 WhatsApp</a>
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="tag">🏡 Casa da Maruxa apresenta</div>
+      <h1>Rifa Premiada 2026</h1>
+      <p>Concorra a uma Smart TV 55" 4K e a um Day Use exclusivo para até 15 pessoas na Casa da Maruxa.</p>
+
+      <div class="hero-highlights">
+        <span>📺 Smart TV 55" 4K</span>
+        <span>🏊 Day Use até 15 pessoas</span>
+        <span>🎟️ Apenas 150 números</span>
+      </div>
+
+      <a href="javascript:void(0)" class="hero-button" onclick="document.getElementById('numeros').scrollIntoView({behavior:'smooth'})">
+        Escolher meu número
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="cta-box">
+      <h2>🎟️ Apenas 150 números disponíveis</h2>
+      <p>Escolha seus números e aproveite os pacotes promocionais.</p>
+
+      <div class="action-buttons">
+        <a class="instagram" href="https://www.instagram.com/casa_da_maruxa/" target="_blank">📷 Conheça a Casa da Maruxa</a>
+        <a class="whatsapp" href="https://wa.me/5511944722184" target="_blank">💬 Falar no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Prêmios</h2>
+      <div class="prizes">
+        <div class="prize">
+          <h3>🥇 1º Prêmio</h3>
+          <h2>📺 Smart TV 55" 4K</h2>
+          <p>Uma TV grande para assistir jogos, filmes e reunir família e amigos.</p>
+        </div>
+
+        <div class="prize">
+          <h3>🥈 2º Prêmio</h3>
+          <h2>🏡 Dia Exclusivo na Casa da Maruxa</h2>
+          <p>Piscina, área gourmet, churrasqueira e muito verde para reunir até 15 pessoas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Valores</h2>
+      <div class="price-grid">
+        <div class="price">
+          <div class="label">🎟️ Individual</div>
+          <strong>R$35</strong>
+          <small>1 número</small>
+        </div>
+
+        <div class="price featured">
+          <div class="label">⭐ Mais procurado</div>
+          <strong>R$100</strong>
+          <small>3 números</small>
+        </div>
+
+        <div class="price featured">
+          <div class="label">🔥 Melhor oferta</div>
+          <strong>R$150</strong>
+          <small>5 números</small>
+        </div>
+      </div>
+      <p class="small" style="text-align:center;margin-top:16px;"><strong>Quanto mais números, maiores suas chances de ganhar.</strong></p>
+    </div>
+
+    <div class="card" id="numeros">
+      <h2>Escolha seu(s) número(s)</h2>
+
+      <p id="stats"><strong>Carregando números...</strong></p>
+      <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="tip">⭐ Promoções válidas para números adquiridos na mesma reserva: 3 números por R$100 ou 5 números por R$150.</div>
+
+      <div class="legend">
+        <span>🟢 Disponível</span>
+        <span>🟡 Reservado</span>
+        <span>🔴 Pago</span>
+      </div>
+
+      <div id="numbers" class="numbers"></div>
+
+      <div id="form" class="form">
+        <h3>Reservar número(s): <span id="chosen"></span></h3>
+        <p id="valorSelecionado" style="font-weight:bold;color:#224b36;"></p>
+        <input id="name" placeholder="Nome completo">
+        <input id="phone" placeholder="Seu WhatsApp">
+        <button class="main" onclick="reserve()">Reservar e chamar no WhatsApp</button>
+        <div id="message" class="message"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Conheça a Casa da Maruxa</h2>
+      <p class="small">Um espaço cercado por natureza, com piscina, área gourmet, churrasqueira e estrutura para momentos especiais.</p>
+
+      <div class="gallery">
+        <img src="https://i.ibb.co/fzhj4zyB/Whats-App-Image-2026-05-29-at-15-09-40-5.jpg" alt="Piscina Casa da Maruxa">
+        <img src="https://i.ibb.co/zh1Y9cpQ/Whats-App-Image-2026-05-29-at-15-09-40-3.jpg" alt="Área gourmet Casa da Maruxa">
+        <img src="https://i.ibb.co/SwN0x3vd/Whats-App-Image-2026-05-30-at-12-46-59.jpg" alt="Churrasqueira Casa da Maruxa">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sobre a Casa da Maruxa</h2>
+      <p class="small">A Casa da Maruxa nasceu de uma ideia simples: transformar um lugar cheio de histórias, lembranças e carinho em um espaço onde outras pessoas também possam viver momentos especiais.</p>
+      <p class="small">Além de proporcionar dias incríveis para famílias e amigos, a Casa da Maruxa nos permite cuidar e preservar um patrimônio muito importante para alguém que amamos profundamente: a Maruxa.</p>
+      <p class="small">Hoje abrimos as portas para eventos, day use e hospedagens, sempre com o objetivo de criar experiências inesquecíveis em meio à natureza, à piscina, à área gourmet e ao clima acolhedor que fazem deste lugar algo único.</p>
+    </div>
+
+    <div class="card">
+      <h2>Transparência do sorteio</h2>
+      <p class="small">
+        Após a venda dos 150 números, a lista completa dos participantes será divulgada.
+        O sorteio será realizado por sorteador online, gravado e publicado no Instagram
+        da Casa da Maruxa: <strong>@casa_da_maruxa</strong>.
+      </p>
+
+      <h3>Regra do Day Use</h3>
+      <p class="small">
+        O Day Use é válido para até 15 pessoas, com agendamento prévio e sujeito à disponibilidade.
+        Não válido para feriados prolongados, Natal, Ano Novo, Carnaval ou datas já reservadas.
+        Não inclui alimentação, bebidas, decoração, música, monitores ou serviços adicionais.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Casa da Maruxa<br><br>
+    <a href="https://www.instagram.com/casa_da_maruxa/" target="_blank">📷 Instagram @casa_da_maruxa</a>
+    <br><br>
+    <a href="https://wa.me/5511944722184" target="_blank">💬 WhatsApp +55 11 94472-2184</a>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxW-y-nBJX_CX95x_kJQ3PdESB_TGBf-2sc-OqNJhXVlqJSJXphnKWxwe64JlO5lT3t/exec";
+    let selectedNumbers = [];
+
+    function calcularValor(qtd) {
+      if (qtd === 1) return 35;
+      if (qtd === 2) return 70;
+      if (qtd === 3) return 100;
+      if (qtd === 4) return 134;
+      if (qtd === 5) return 150;
+      return 150 + ((qtd - 5) * 30);
+    }
+
+    function jsonp(url, callbackName) {
+      return new Promise((resolve, reject) => {
+        window[callbackName] = function(data) {
+          delete window[callbackName];
+          script.remove();
+          resolve(data);
+        };
+
+        const script = document.createElement("script");
+        script.src = url + (url.includes("?") ? "&" : "?") + "callback=" + callbackName;
+        script.onerror = reject;
+        document.body.appendChild(script);
+      });
+    }
+
+    function loadNumbers() {
+      const cb = "cbList" + Date.now();
+      jsonp(API_URL + "?action=list", cb).then(data => renderNumbers(data));
+    }
+
+    function renderNumbers(data) {
+      const container = document.getElementById("numbers");
+      container.innerHTML = "";
+
+      const sold = data.filter(x => x.status === "Pago").length;
+      const reserved = data.filter(x => x.status === "Reservado").length;
+      const available = 150 - sold - reserved;
+      const percent = Math.round((sold / 150) * 100);
+
+      document.getElementById("stats").innerHTML =
+        `<strong>🎟️ ${sold} de 150 números pagos</strong> · ${reserved} reservados · ${available} disponíveis`;
+
+      document.getElementById("progress").style.width = percent + "%";
+
+      data.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "num " + item.status;
+        btn.innerText = item.numero;
+
+        if (item.status === "Disponível") {
+          btn.onclick = function() {
+            if (selectedNumbers.includes(item.numero)) {
+              selectedNumbers = selectedNumbers.filter(n => n !== item.numero);
+              btn.classList.remove("selected");
+            } else {
+              selectedNumbers.push(item.numero);
+              btn.classList.add("selected");
+            }
+
+            selectedNumbers.sort();
+
+            document.getElementById("chosen").innerText = selectedNumbers.join(", ");
+            document.getElementById("form").style.display = selectedNumbers.length ? "block" : "none";
+            document.getElementById("message").innerText = "";
+
+            const valor = calcularValor(selectedNumbers.length);
+            document.getElementById("valorSelecionado").innerText =
+              selectedNumbers.length + " número(s) selecionado(s) · Valor sugerido: R$ " + valor;
+          };
+        } else {
+          btn.disabled = true;
+        }
+
+        container.appendChild(btn);
+      });
+    }
+
+    function reserve() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message");
+
+      if (!selectedNumbers.length) {
+        message.innerText = "Escolha pelo menos um número.";
+        return;
+      }
+
+      if (!name || !phone) {
+        message.innerText = "Preencha seu nome completo e WhatsApp.";
+        return;
+      }
+
+      if (name.trim().split(" ").length < 2) {
+        message.innerText = "Informe seu nome completo.";
+        return;
+      }
+
+      message.innerText = "Reservando...";
+
+      const cb = "cbReserve" + Date.now();
+      const url =
+        API_URL +
+        "?action=reserve" +
+        "&numeros=" + encodeURIComponent(selectedNumbers.join(",")) +
+        "&nome=" + encodeURIComponent(name) +
+        "&whatsapp=" + encodeURIComponent(phone);
+
+      jsonp(url, cb).then(response => {
+        if (response.success) {
+          const numerosTexto = selectedNumbers.join(", ");
+          const valor = calcularValor(selectedNumbers.length);
+
+          message.innerText = "Números reservados com sucesso. Abrindo WhatsApp...";
+
+          const texto = encodeURIComponent(
+            `Olá! Reservei os números ${numerosTexto} da Rifa Premiada Casa da Maruxa.\n\nNome: ${name}\nWhatsApp: ${phone}\nQuantidade: ${selectedNumbers.length} número(s)\nValor sugerido: R$ ${valor}\n\nGostaria de receber as instruções para pagamento.`
+          );
+
+          window.open(`https://wa.me/5511944722184?text=${texto}`, "_blank");
+
+          selectedNumbers = [];
+          loadNumbers();
+
+        } else {
+          message.innerText = response.message;
+          loadNumbers();
+        }
+      });
+    }
+
+    loadNumbers();
+  </script>
+
+</body>
+</html>
